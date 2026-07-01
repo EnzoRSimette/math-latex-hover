@@ -1,0 +1,89 @@
+{
+    "name": "math-latex-hover",
+    "displayName": "Python/R Math LaTeX Hover",
+    "description": "Hover sobre fórmulas Python/R para ver LaTeX renderizado junto com a definição",
+    "version": "0.1.0",
+    "publisher": "EnzoRSimette",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "math",
+        "latex",
+        "python",
+        "R",
+        "quant",
+        "formula",
+        "hover"
+    ],
+    "activationEvents": [
+        "onLanguage:python",
+        "onLanguage:r",
+        "onLanguage:rmd",
+        "onLanguage:qmd"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "configuration": {
+            "title": "Math LaTeX Hover",
+            "properties": {
+                "mathLatexHover.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Ativar/desativar a extensão Math LaTeX Hover."
+                },
+                "mathLatexHover.extraDelay": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 5000,
+                    "markdownDescription": "Delay extra em ms **além** do `editor.hover.delay`. Com 0 (padrão), o LaTeX aparece junto com a definição do Pylance — sem salto visual. Para aumentar o tempo total de espera, prefira mudar `editor.hover.delay`."
+                },
+                "mathLatexHover.formulaColor": {
+                    "type": "string",
+                    "enum": [
+                        "auto",
+                        "white",
+                        "black"
+                    ],
+                    "enumDescriptions": [
+                        "Herda a cor do tooltip do VSCode (currentColor) — funciona na maioria dos temas",
+                        "Texto branco — melhor para temas escuros (Dracula, One Dark, etc.)",
+                        "Texto preto — melhor para temas claros (Light+, GitHub Light, etc.)"
+                    ],
+                    "default": "auto",
+                    "markdownDescription": "Cor da fórmula LaTeX renderizada no hover. Use **white** para temas escuros ou **black** para temas claros se a cor automática não funcionar bem."
+                },
+                "mathLatexHover.showCode": {
+                    "type": "boolean",
+                    "default": true,
+                    "markdownDescription": "Mostrar o bloco `\\`\\`\\`latex` com o código bruto abaixo da fórmula renderizada."
+                },
+                "mathLatexHover.customSymbols": {
+                    "type": "object",
+                    "default": {},
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "markdownDescription": "Mapeamentos personalizados de funções/variáveis para LaTeX.\n\nA chave é o nome exato no código. O valor é um template LaTeX onde `{}` representa os argumentos em ordem (primeiro `{}` = arg 0, segundo `{}` = arg 1, ...).\n\nSe não houver `{}` no template e a função tiver argumentos, eles aparecem em `\\left(…\\right)` automaticamente.\n\n**Exemplos:**\n```json\n\"mathLatexHover.customSymbols\": {\n  \"mt.sum\": \"\\\\sum{}\",\n  \"mt.norm\": \"\\\\left\\\\|{}\\\\right\\\\|\",\n  \"mt.frac\": \"\\\\dfrac{}{}\",\n  \"mt.EV\": \"\\\\mathbb{E}\\\\left[{}\\\\right]\",\n  \"SIGMA\": \"\\\\Sigma\"\n}\n```"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/node": "^16.18.0",
+        "@types/vscode": "^1.74.0",
+        "typescript": "^5.3.0"
+    },
+    "dependencies": {
+        "mathjax-full": "^3.2.2"
+    }
+}
